@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini DevTrack — DSA Problem Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#dashboard" class="brand" aria-label="Mini DevTrack Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Mini DevTrack</span>
+          <span class="brand-tag">DSA Tracker</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#add-problem" class="nav-link">Add Problem</a>
+        <a href="#problems" class="nav-link">Problems</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Dashboard & Statistics Section -->
+    <section id="dashboard" class="section" aria-labelledby="dashboard-heading">
+      <div class="section-header">
+        <div>
+          <h1 id="dashboard-heading" class="page-title">DSA Progress Dashboard</h1>
+          <p class="page-subtitle">
+            Track your Data Structures &amp; Algorithms practice, stay consistent, and prepare for placements.
+          </p>
+        </div>
+      </div>
+
+      <!-- Statistic Cards -->
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Problems</span>
+            <span class="stat-badge stat-badge-blue">All</span>
+          </div>
+          <p id="total-count" class="stat-value">0</p>
+          <p class="stat-hint">Problems added to your list</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Solved Problems</span>
+            <span class="stat-badge stat-badge-purple">Done</span>
+          </div>
+          <p id="solved-count" class="stat-value">0</p>
+          <p class="stat-hint">Completed &amp; marked solved</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-badge stat-badge-slate">Pending</span>
+          </div>
+          <p id="remaining-count" class="stat-value">0</p>
+          <p class="stat-hint">Waiting to be solved</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Completion Rate</span>
+            <span id="completion-rate" class="stat-badge stat-badge-gradient">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+            <div id="progress-bar-fill" class="progress-fill"></div>
+          </div>
+          <p class="stat-hint">Overall solved percentage</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Add New Problem Form Section -->
+    <section id="add-problem" class="section" aria-labelledby="add-problem-heading">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="add-problem-heading" class="card-title">Add Coding Problem</h2>
+          <p class="card-subtitle">Log a new DSA problem to track your preparation.</p>
+        </div>
+
+        <form id="problem-form" class="problem-form" novalidate>
+          <div class="form-grid">
+            <!-- Problem Name -->
+            <div class="form-group form-group-wide">
+              <label for="problem-name" class="form-label">
+                Problem Name <span class="required-mark">*</span>
+              </label>
+              <input
+                type="text"
+                id="problem-name"
+                name="problemName"
+                class="form-control"
+                placeholder="e.g., Two Sum"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <!-- Topic Select -->
+            <div class="form-group">
+              <label for="problem-topic" class="form-label">
+                Topic <span class="required-mark">*</span>
+              </label>
+              <select id="problem-topic" name="problemTopic" class="form-control" required>
+                <option value="" disabled selected>Select a topic</option>
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Hashing">Hashing</option>
+                <option value="Trees">Trees</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+              </select>
+            </div>
+
+            <!-- Difficulty Select -->
+            <div class="form-group">
+              <label for="problem-difficulty" class="form-label">
+                Difficulty <span class="required-mark">*</span>
+              </label>
+              <select id="problem-difficulty" name="problemDifficulty" class="form-control" required>
+                <option value="" disabled selected>Select difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <!-- LeetCode URL (Optional) -->
+            <div class="form-group form-group-full">
+              <label for="problem-url" class="form-label">
+                LeetCode Problem URL <span class="optional-mark">(Optional)</span>
+              </label>
+              <input
+                type="url"
+                id="problem-url"
+                name="problemUrl"
+                class="form-control"
+                placeholder="https://leetcode.com/problems/two-sum/"
+              />
+            </div>
+          </div>
+
+          <!-- Validation / Status Message -->
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span>+ Add Problem</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Problems List Section -->
+    <section id="problems" class="section" aria-labelledby="problems-heading">
+      <div class="card">
+        <div class="card-header problems-header">
+          <div>
+            <h2 id="problems-heading" class="card-title">Tracked Problems</h2>
+            <p class="card-subtitle">Mark problems as solved or remove ones you no longer need.</p>
+          </div>
+
+          <!-- Simple Filters -->
+          <div class="filters-bar">
+            <select id="filter-topic" class="form-control filter-select" aria-label="Filter by topic">
+              <option value="All">All Topics</option>
+              <option value="Arrays">Arrays</option>
+              <option value="Strings">Strings</option>
+              <option value="Hashing">Hashing</option>
+              <option value="Trees">Trees</option>
+              <option value="Graphs">Graphs</option>
+              <option value="Dynamic Programming">Dynamic Programming</option>
+            </select>
+
+            <select id="filter-status" class="form-control filter-select" aria-label="Filter by status">
+              <option value="All">All Status</option>
+              <option value="Solved">Solved</option>
+              <option value="Unsolved">Unsolved</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Problems Table -->
+        <div class="table-wrapper">
+          <table class="problems-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Problem Name</th>
+                <th>Topic</th>
+                <th>Difficulty</th>
+                <th>Link</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="problems-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <p class="empty-title">No problems found</p>
+          <p id="empty-subtitle" class="empty-subtitle">
+            Add your first DSA problem above to start tracking your progress.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Mini DevTrack &mdash; Built with HTML, CSS &amp; Vanilla JavaScript. Progress is saved in your browser&apos;s LocalStorage.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
