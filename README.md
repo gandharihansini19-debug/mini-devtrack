@@ -62,21 +62,7 @@ If you prefer serving it over `http://localhost`:
 - **Using VS Code**:
   Install the **Live Server** extension, right-click `index.html`, and select **Open with Live Server**.
 
----
 
-## Screenshots
-
-> Add screenshots of your application inside a `screenshots/` folder and update the paths below before pushing to GitHub.
-
-### Desktop Dashboard
-![Mini DevTrack Desktop Dashboard](screenshots/desktop-dashboard.png)
-*Placeholder: Replace with a screenshot of the desktop dashboard and problem table.*
-
-### Mobile View
-![Mini DevTrack Mobile View](screenshots/mobile-view.png)
-*Placeholder: Replace with a screenshot of the responsive mobile card layout.*
-
----
 
 ## Future Improvements
 
